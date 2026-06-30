@@ -19,8 +19,6 @@ import { initializeBridges } from './bridges.js';
 import { parseEnvVars } from './env-vars.js';
 import { executeInitScript, setupExecutionEnvironment, setUserEnvVars } from './environment.js';
 import { configureIdleTimeout, getIdleTimeoutSecs, getRemainingSecs, startIdleMonitor, touchActivity } from './idle.js';
-import { configureAgentMcpServers } from './mcp-agent-config.js';
-import { writeMcpConfig } from './mcp-connections.js';
 import { parseNodeDependencies } from './node-deps.js';
 import { initializePersistence, restoreMigrationState, saveMigrationState } from './persistence.js';
 import { createBridgesRouter } from './routes/bridges.js';
@@ -77,17 +75,7 @@ log.info('Actor input retrieved', {
     hasPythonRequirements: !!input?.pythonRequirements?.trim().length,
     hasInitScript: !!input?.initBashScript?.trim().length,
     envVarKeys: Object.keys(userEnvVars),
-    mcpConnectorCount: input?.mcpConnectors?.length ?? 0,
 });
-
-// Write /sandbox/mcp.json with the configured MCP Connector proxies so
-// tools like `mcpc connect` find them as soon as the shell opens, then load the
-// same servers into Claude Code, Codex, and OpenCode so they appear as tools the
-// moment an agent launches (no `claude mcp add` / `mcpc connect` step needed).
-if (!isLocalMode) {
-    const mcpConfig = writeMcpConfig(input?.mcpConnectors);
-    configureAgentMcpServers(mcpConfig);
-}
 
 // Check for migration state and restore if available
 let restoredFromMigration = false;

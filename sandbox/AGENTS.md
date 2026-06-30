@@ -321,8 +321,6 @@ src/
 │   └── mcp.ts                    # /mcp Streamable HTTP transport endpoint
 ├── operations.ts                 # Execution & filesystem operations (shared by REST and MCP)
 ├── mcp.ts                        # MCP server tool definitions
-├── mcp-connections.ts            # Writes /sandbox/mcp.json from the MCP Connector input
-├── mcp-agent-config.ts           # Loads MCP Connectors into Claude Code / Codex / OpenCode configs
 ├── shell-server.ts               # ttyd process supervision + /shell HTTP & WebSocket proxy
 ├── shell-launch.ts               # /shell `?launch=<cmd>` → ttyd `?arg=...` URL translation (pure)
 ├── ttyd.ts                       # ttyd restart/backoff/crash decision helpers (pure)

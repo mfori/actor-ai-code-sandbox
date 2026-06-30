@@ -123,10 +123,6 @@ RUN mkdir -p /sandbox/js-ts && chmod 755 /sandbox/js-ts && \
     npm cache clean --force && \
     echo "apify-client pre-installed in Node.js environment"
 
-# Copy AGENTS.md to sandbox for AI coding agents
-COPY --from=builder /build/artifacts/AGENTS.md /sandbox/AGENTS.md
-COPY --from=builder /build/artifacts/AGENTS.md /sandbox/CLAUDE.md
-
 # Capture baseline package state for migration persistence
 RUN mkdir -p /app && \
     /sandbox/py/venv/bin/pip freeze > /app/.baseline-pip-freeze.txt && \
@@ -198,8 +194,7 @@ RUN mkdir -p /root/.claude && \
 # Claude Code and OpenCode — and to auto-approve everything (safe inside the sandbox).
 # Codex reads the bearer token from APIFY_TOKEN at runtime, and custom providers
 # default to requires_openai_auth=false, so Codex starts straight into a session with
-# no "Sign in with ChatGPT" prompt. Bare keys must precede the [table] headers so the
-# MCP-connector block appended at runtime (see src/mcp-agent-config.ts) stays valid TOML.
+# no "Sign in with ChatGPT" prompt.
 # wire_api MUST be "responses": Codex removed support for the older "chat"
 # (chat/completions) wire protocol, and the Apify OpenRouter proxy speaks the
 # OpenAI Responses API, so Codex talks to it at <base_url>/responses.

@@ -38,15 +38,6 @@
                 "editor": "textarea",
                 "prefill": "# One package per line:\n# requests==2.31.0\n# pandas"
             },
-            "mcpConnectors": {
-                "title": "MCP connectors",
-                "type": "array",
-                "description": "One or more MCP connectors that will be available to the sandbox. They are pre-configured in Claude Code, Codex, and OpenCode, as well as written to `/sandbox/mcp.json` so tools like `mcpc connect` pick them up immediately.",
-                "resourceType": "mcpConnector",
-                "mcpServers": [{ "url": "*" }],
-                "editor": "resourcePicker",
-                "default": []
-            },
             "initBashScript": {
                 "title": "Setup script",
                 "type": "string",

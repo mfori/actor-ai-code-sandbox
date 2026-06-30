@@ -3,9 +3,9 @@
 # Lazy installers for the bundled AI coding agents (Claude Code, OpenCode, Codex).
 #
 # The sandbox image ships each agent's *configuration* (provider/proxy settings,
-# auto-approve flags, MCP connectors — see the Dockerfile and mcp-agent-config.ts)
-# but no longer bundles the CLIs themselves. Each agent is instead installed on
-# first use with its official installer, then exec'd.
+# auto-approve flags — see the Dockerfile) but no longer bundles the CLIs
+# themselves. Each agent is instead installed on first use with its official
+# installer, then exec'd.
 #
 # They are defined as shell functions (rather than wrapper scripts on PATH) so
 # both entry points take the identical install-then-run path:
